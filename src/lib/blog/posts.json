@@ -1075,5 +1075,103 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "fugas-prompts-aws-azure-horizondb",
+    "title": "Prompts que acaban en manos ajenas, AWS se cablea con Azure y HorizonDB sale",
+    "description": "Dragos rastrea dos millones de prompts con credenciales falsas, AWS conecta su red con Azure y Microsoft lanza HorizonDB. Lo que cambia para una pyme.",
+    "date": "2026-11-23",
+    "topic": "Cloud",
+    "readingMinutes": 5,
+    "tags": [
+      "Seguridad en IA",
+      "LLMOps",
+      "Multinube",
+      "PostgreSQL",
+      "AWS",
+      "Azure"
+    ],
+    "cover": {
+      "src": "/blog/fugas-prompts-aws-azure-horizondb.webp",
+      "alt": "Cables de red conectados a los servidores de un centro de datos",
+      "credit": {
+        "label": "Agridecumantes, CC0, vía Wikimedia Commons",
+        "href": "https://commons.wikimedia.org/wiki/File:Fernmeldehochhaus_Frankfurt_am_Main_N37_6OG_Dust_Frankfurt_1988.JPG"
+      }
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "Esta semana me quedo con tres noticias que tocan decisiones que tomo casi a diario: a quién le mando los datos cuando llamo a un modelo, cómo conecto dos nubes sin montar un apaño y qué base de datos pongo debajo de una aplicación con búsqueda vectorial. La primera es la que más me ha hecho pensar. Las otras dos son anuncios de los propios proveedores y las trato como tales."
+      },
+      {
+        "type": "h2",
+        "text": "Dos millones de prompts trampa y tres proveedores de inferencia comprometidos"
+      },
+      {
+        "type": "p",
+        "text": "El 19 de noviembre de 2026, HD Moore, director de investigación de Dragos, publicó un estudio en el que su equipo envió cerca de dos millones de prompts a servicios de IA entre julio y noviembre. Cada prompt llevaba URL y credenciales falsas únicas, entre ellas claves de AWS, para ver quién las usaba después. Según Dragos, tres proveedores de alojamiento de modelos estaban comprometidos sin saberlo, y en uno de los casos los atacantes usaron las claves robadas para activar modelos en Bedrock y crear usuarios IAM. También afirman que vendedores de un mercado de inferencia guardaban los prompts en sus registros y que un laboratorio chino visitó las URL secretas de más de la mitad de los prompts enviados a sus modelos, incluidas peticiones marcadas como sin retención de datos. Son resultados de la propia empresa y no he visto que nadie los haya verificado por su cuenta, aunque el método está bien explicado."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: Es la noticia que más me afecta esta semana, porque mucha gente elige el router o el revendedor más barato y no mira por dónde pasan sus datos. Lo que más me preocupa es la conclusión de que la opción de no guardar datos solo vale para el primer salto. Si un agente puede leer una credencial, la acabará metiendo en un prompt. Por eso nunca dejo secretos en el contexto de mis agentes y los paso por variables con permisos mínimos. Me apunto la idea de sembrar credenciales trampa en las tuberías y tratar cualquier uso como un incidente. También me da otro argumento para defender el modelo en local cuando una pyme maneja datos sensibles."
+      },
+      {
+        "type": "h2",
+        "text": "AWS Interconnect conecta con Azure de forma privada y ya está disponible para todos"
+      },
+      {
+        "type": "p",
+        "text": "El 17 de noviembre de 2026, AWS anunció que AWS Interconnect - multicloud con Microsoft Azure ya está disponible para todos los clientes. Sirve para crear conexiones privadas entre AWS y otras nubes desde la consola, la línea de comandos o la API, en lugar de montar la red entre nubes a mano. AWS dice que se basa en una especificación abierta que Azure adoptó en una versión de prueba en agosto. Por ahora la conexión con Azure funciona en tres regiones: Virginia del Norte, Sídney y Fráncfort. La página menciona también Google Cloud y Oracle, pero no aclara en qué fase está cada uno y no da precios."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: Siempre diseño pensando en que voy a poder cambiar de nube, y conectar dos nubes sin VPN casera ni equipos de red de terceros va en esa dirección. Que Fráncfort esté entre las regiones importa a quien tiene que guardar los datos en Europa. Aun así, no voy a recomendarlo sin conocer el precio. En multinube, lo que suele encarecer la factura es la salida de datos, no el cable. Además, que exista una especificación abierta no garantiza que los demás la adopten igual de bien. Lo probaré antes de dar una opinión firme."
+      },
+      {
+        "type": "h2",
+        "text": "Azure HorizonDB, un PostgreSQL gestionado con vectores, sale de la fase de prueba"
+      },
+      {
+        "type": "p",
+        "text": "En el blog de Azure SQL, Microsoft anunció el 17 de noviembre de 2026, con motivo de Ignite, que Azure HorizonDB ya está disponible para todos. La describe como un servicio gestionado compatible con PostgreSQL, con búsqueda vectorial incorporada y funciones para llamar a modelos desde consultas SQL. Incluye alta disponibilidad en varias zonas, identidades de Entra ID, puntos de conexión privados y claves gestionadas por el cliente. La gestión de modelos dentro de la base de datos sigue en una versión de prueba limitada, y la entrada no da precios."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: Para muchas pymes, tener los datos relacionales y los vectores en el mismo PostgreSQL es la opción más sensata, y por eso trabajo con pgvector antes que con un servicio aparte. Lo que me interesa es la palabra «compatible». Hay que comprobar qué extensiones admite y si puedo sacar los datos con un volcado normal el día que quiera irme. Llamar a modelos desde SQL es cómodo, pero también ata la base de datos a un proveedor de IA y mete costes dentro de consultas que nadie revisa. Si lo pruebo, dejaré la lógica de embeddings fuera de la base de datos para poder cambiar de modelo."
+      },
+      {
+        "type": "h2",
+        "text": "Lo que me llevo"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Elijo yo por dónde pasan mis prompts: proveedor directo o modelo en local, nada de revendedores baratos.",
+          "Ninguna credencial real en el contexto de un agente, y credenciales trampa en las tuberías para saber si alguna se filtra.",
+          "Una opción de privacidad marcada en el primer salto no protege si un proveedor de más adelante está comprometido.",
+          "En multinube, primero calculo la salida de datos y después elijo cómo conectar las nubes.",
+          "Con un PostgreSQL «compatible», compruebo las extensiones y si los datos se pueden sacar sin problema antes de meter nada en producción."
+        ]
+      },
+      {
+        "type": "links",
+        "title": "Fuentes",
+        "items": [
+          {
+            "label": "Dragos: Three breaches, endless leaks: Your AI supply chain needs canaries",
+            "href": "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens"
+          },
+          {
+            "label": "AWS What's New: AWS Interconnect - multicloud with Microsoft Azure GA",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-announces-AWS-interconnect-multicloud-azure-ga/"
+          },
+          {
+            "label": "Microsoft Tech Community: What's new in databases at Microsoft Ignite 2026",
+            "href": "https://techcommunity.microsoft.com/t5/azure-sql-blog/what-s-new-in-databases-at-microsoft-ignite-2026-ai-ready-data/ba-p/4570764"
+          }
+        ]
+      }
+    ]
   }
 ]
