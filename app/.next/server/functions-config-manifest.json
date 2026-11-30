@@ -2,10 +2,10 @@
   "version": 1,
   "functions": {
     "/opengraph-image": {},
-    "/api/errores/iniciar": {},
     "/api/errores/finalizar": {},
-    "/api/ai/chat": {},
+    "/api/errores/iniciar": {},
     "/api/news": {},
+    "/api/ai/chat": {},
     "/api/resumen": {}
   }
 }
