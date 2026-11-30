@@ -1173,5 +1173,103 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "workspace-mcp-iceberg-orc-sakana-namazu",
+    "title": "Workspace exige MCP a los agentes, Iceberg aparca ORC y Sakana apunta a local",
+    "description": "Google cobra y limita el acceso de agentes a Gmail y Drive, Iceberg v4 dejaría de escribir ORC y Sakana presenta un modelo de 30B pensado para instalarlo en casa.",
+    "date": "2026-11-30",
+    "topic": "Cloud",
+    "readingMinutes": 5,
+    "tags": [
+      "Google Workspace",
+      "MCP",
+      "Apache Iceberg",
+      "Parquet",
+      "modelos en local",
+      "agentes de IA"
+    ],
+    "cover": {
+      "src": "/blog/workspace-mcp-iceberg-orc-sakana-namazu.webp",
+      "alt": "Filas de armarios de servidores en un centro de datos",
+      "credit": {
+        "label": "Derrick Coetzee from Berkeley, CA, USA, CC0, vía Wikimedia Commons",
+        "href": "https://commons.wikimedia.org/wiki/File:Technician_with_laptop_working_on_server_rack_at_NERSC.jpg"
+      }
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "Esta semana me quedo con tres noticias que no han salido en portada y que sí cambian el trabajo diario. Google pone reglas y precio al acceso de los agentes a Gmail, Drive y Calendar. Iceberg vota dejar de escribir ORC en su próxima versión del formato. Y Sakana presenta un modelo mediano pensado para funcionar en las máquinas del cliente, aunque de momento no se puede descargar."
+      },
+      {
+        "type": "h2",
+        "text": "Los agentes que tocan Gmail y Drive tendrán que pasar por MCP y pagar por uso"
+      },
+      {
+        "type": "p",
+        "text": "El 24 de noviembre de 2026 Google anunció dos niveles de uso para las API y los servidores MCP de Workspace. El nivel Standard es gratuito, no pide cuenta de facturación y limita los servidores MCP a 5.000 peticiones al día por proyecto y por producto. El nivel Scaled es de pago por uso, se activa para todo el proyecto de Cloud y cobra entre 0,10 y 0,50 dólares por cada 1.000 peticiones según el tipo de operación. La documentación de Google dice que MCP es obligatorio cuando un agente de IA obtiene datos de Workspace y que, desde el 1 de febrero de 2027, los agentes que llamen directamente a las API REST quedarán limitados a las cuotas de Standard sea cual sea su nivel. Desde el 1 de abril de 2027 se aplica la facturación, y en los servidores MCP con cobro (Gmail, Calendar y Drive) se paga desde la primera petición correcta."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: Es la noticia que más afecta a una pyme esta semana, porque muchas automatizaciones con IA viven justo ahí: leer correos, clasificar adjuntos y mover documentos en Drive. Lo primero que voy a hacer es inventariar qué flujos llaman a Workspace con un agente detrás y cuántas peticiones hacen al día. Para una empresa pequeña, 5.000 diarias por producto dan para mucho, pero un agente mal diseñado que reintenta en bucle se las come en una mañana. Me parece bien que el acceso pase por una capa con permisos y registro, porque es lo que yo ya pido para cualquier agente. Lo que no tengo claro es cómo va a distinguir Google un agente de un script normal, y hasta que no lea el anexo de condiciones con calma no lo voy a dar por hecho. Por si acaso, cualquier integración nueva la monto con una capa intermedia que me permita cambiar de REST a MCP sin reescribir el agente."
+      },
+      {
+        "type": "h2",
+        "text": "Iceberg v4 votaría dejar de escribir ficheros ORC"
+      },
+      {
+        "type": "p",
+        "text": "El 23 de noviembre de 2026 Kevin Liu abrió en la lista de desarrollo de Apache Iceberg una votación sobre la especificación de tablas con un texto muy corto: los escritores de tablas V4 no deben escribir ficheros ORC nuevos. La propuesta deja claro que los ficheros ORC escritos en V1, V2 y V3 siguen siendo válidos y legibles en tablas V4, y que las tablas V1 a V3 pueden seguir escribiendo ORC. La votación estaba abierta 72 horas. Conviene recordar que V4 todavía no está publicada, así que esto marca la dirección del formato, no un cambio que se aplique hoy."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: No es urgente, pero sí es una señal clara: el ecosistema se está quedando con Parquet como formato de datos por defecto. En mis tuberías ETL ya escribo Parquet, así que a mí me afecta poco, pero hay empresas con tablas heredadas de la época de Hive llenas de ORC. Mi consejo es no tocar nada con prisa, porque la lectura se mantiene, y aprovechar la próxima reescritura o compactación de esas tablas para pasarlas a Parquet. Antes de hacerlo, mediría tamaños y tiempos de consulta con los motores que se usen de verdad, no con un benchmark ajeno. Un formato menos que mantener también es menos superficie para errores raros de compatibilidad entre motores."
+      },
+      {
+        "type": "h2",
+        "text": "Sakana presenta Namazu Small, un modelo de 30B pensado para instalar en casa"
+      },
+      {
+        "type": "p",
+        "text": "El 25 de noviembre de 2026 Sakana AI presentó Namazu Small, un modelo de lenguaje de 30.000 millones de parámetros construido sobre el modelo base abierto Nemotron 3 Nano de NVIDIA, con preentrenamiento continuado y postentrenamiento propios. Está orientado a razonamiento, conversación, búsqueda en la web y lectura de documentos largos. Según la propia Sakana, supera de media en 25 pruebas a Nemotron 3 Nano y a Nemotron 3 Super, con mucha ventaja en tareas de búsqueda web, pero queda por detrás en algunas de conocimiento factual como SimpleQA Verified. Son cifras de la empresa, sin verificación externa, y la página no indica licencia ni publicación de pesos. Sakana dice que dará detalles de su oferta para instalación local entre principios y mediados de diciembre."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: La dirección me gusta: un modelo dimensionado para correr en la infraestructura del cliente es justo lo que necesitan las empresas con datos sensibles o que quieren un coste previsible. Pero hoy no lo puedo evaluar, porque sin pesos ni licencia no hay nada que medir. Me fijo en su punto débil declarado: si flojea en preguntas factuales, no lo usaría nunca como fuente de datos sin una recuperación de documentos detrás. También tengo en cuenta que muchas de sus pruebas están en japonés e inglés, y lo que me importa a mí es cómo trata documentos en español de una empresa de aquí. Cuando publiquen las condiciones, lo pasaré por mi propio conjunto de pruebas antes de opinar más."
+      },
+      {
+        "type": "h2",
+        "text": "Lo que me llevo"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Inventariar ya los flujos con agentes que leen Gmail, Drive o Calendar y medir cuántas peticiones hacen al día antes del 1 de febrero de 2027.",
+          "Montar las integraciones con Workspace detrás de una capa intermedia, con permisos y registro, para pasar de REST a MCP sin rehacer el agente.",
+          "Aprovechar la próxima compactación de tablas heredadas para pasar de ORC a Parquet, midiendo con los motores reales.",
+          "No evaluar un modelo por la nota de su fabricante: sin pesos ni licencia, todavía no hay nada que probar.",
+          "Un modelo flojo en preguntas factuales solo entra en producción con recuperación de documentos y pruebas en español."
+        ]
+      },
+      {
+        "type": "links",
+        "title": "Fuentes",
+        "items": [
+          {
+            "label": "Google for Developers: niveles de uso y precios de las API y servidores MCP de Workspace",
+            "href": "https://developers.google.com/workspace/guides/quota-pricing"
+          },
+          {
+            "label": "Lista de desarrollo de Apache Iceberg: votación para prohibir escribir ORC en tablas V4",
+            "href": "https://www.mail-archive.com/dev@iceberg.apache.org/msg15977.html"
+          },
+          {
+            "label": "Sakana AI: presentación de Namazu Small",
+            "href": "https://sakana.ai/namazu-small/"
+          }
+        ]
+      }
+    ]
   }
 ]
