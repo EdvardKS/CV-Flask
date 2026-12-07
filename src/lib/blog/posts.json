@@ -1271,5 +1271,103 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "bedrock-tope-gasto-aurora-iceberg-molmo-3",
+    "title": "Bedrock pone tope al gasto, Aurora vuelca a Iceberg y Molmo 3 mide en 3D",
+    "description": "Bedrock Gateway pone límites de gasto por usuario, Aurora replica a Iceberg sin ETL y Ai2 publica Molmo 3. Lo que cambia para un ingeniero de datos o una pyme.",
+    "date": "2026-12-07",
+    "topic": "Cloud",
+    "readingMinutes": 5,
+    "tags": [
+      "AWS re:Invent",
+      "Amazon Bedrock",
+      "Aurora PostgreSQL",
+      "Apache Iceberg",
+      "Molmo 3",
+      "modelos abiertos"
+    ],
+    "cover": {
+      "src": "/blog/bedrock-tope-gasto-aurora-iceberg-molmo-3.webp",
+      "alt": "Escenario y asistentes en la conferencia de Amazon Web Services en Las Vegas",
+      "credit": {
+        "label": "Toglenn, CC BY-SA 3.0, vía Wikimedia Commons",
+        "href": "https://commons.wikimedia.org/wiki/File:Sands_Convention_Center_2010.jpg"
+      }
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "Esta semana ha sido la de re:Invent y AWS ha anunciado tantas cosas que es fácil perderse entre tanto agente. Me quedo con dos anuncios pequeños que sí tocan el trabajo diario: poner un tope de gasto a los modelos y llevar datos de una base operativa a un lago sin montar una tubería. La tercera noticia viene de fuera de Amazon: un modelo de visión abierto que se puede ejecutar en una máquina propia."
+      },
+      {
+        "type": "h2",
+        "text": "Bedrock Gateway pone un tope de gasto en dólares por usuario"
+      },
+      {
+        "type": "p",
+        "text": "El 1 de diciembre de 2026 AWS anunció Amazon Bedrock Gateway, por ahora en vista previa con acceso restringido. Según la propia Amazon, permite fijar un límite de gasto en dólares por usuario, grupo o rol de IAM y corta las peticiones antes de que lleguen al modelo cuando se alcanza ese límite. Cada cambio de límite queda registrado en CloudTrail y cada respuesta indica el presupuesto que queda. Junto a él presentó un enrutado que, siempre según AWS, envía cada petición al modelo más adecuado dentro de una misma familia: los grandes para las tareas difíciles y los baratos para las sencillas."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: Para una pyme el miedo a la IA no suele ser técnico: es la factura que nadie esperaba. Un tope que corta antes de llamar al modelo y que deja rastro en CloudTrail es justo lo que pido cuando pongo un asistente en producción, y hasta ahora me tocaba programarlo yo con contadores propios. Del enrutado automático desconfío más: AWS no ha dado datos de cuánto acierta al elegir el modelo, y un error en esa elección puede salir caro en calidad sin que nadie se entere. Antes de activarlo querría medir con un conjunto de pruebas propio qué tareas manda al modelo pequeño y cuántas falla. Y sigo pensando igual: el control del gasto debe vivir en una capa mía, para no quedarme atado a una sola nube."
+      },
+      {
+        "type": "h2",
+        "text": "Aurora PostgreSQL replica a tablas Iceberg sin montar ETL"
+      },
+      {
+        "type": "p",
+        "text": "El 2 de diciembre de 2026 AWS anunció en vista previa la replicación continua de Aurora PostgreSQL a tablas Apache Iceberg en S3 Tables. Según el análisis de Classmethod, hace una sincronización completa inicial y después captura inserciones, borrados, actualizaciones y cambios de esquema, normalmente en pocos minutos. Funciona con Aurora PostgreSQL 16.4, 17.4, 18.3 o posteriores, y unas reglas en JSON permiten excluir columnas, por ejemplo datos personales. Hay letra pequeña: no replica tablas sin clave primaria, ni particionadas, ni UNLOGGED; el enmascarado dinámico no se aplica a la copia y algunos cambios de esquema fuerzan una resincronización completa de la tabla. El propio autor aclara que no lo ha probado y que se basa en la documentación."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: He montado bastantes tuberías de captura de cambios con Kafka y Logstash, y la mitad del esfuerzo se va en mantenerlas vivas, no en construirlas. Si esto funciona como dicen, un equipo pequeño puede tener su base operativa consultable en Iceberg sin cuidar conectores. Lo que más me preocupa es la parte de los datos personales: que el enmascarado no pase a la copia y que una regla mal ordenada vuelva a incluir columnas excluidas es un fallo de seguridad esperando a ocurrir. Yo probaría primero con una réplica de datos sin información sensible y revisaría el resultado columna a columna antes de fiarme. Además, el hecho de que acabe en Iceberg y no en un formato cerrado es lo que lo hace interesante: los datos se pueden leer con otros motores fuera de AWS."
+      },
+      {
+        "type": "h2",
+        "text": "Ai2 publica Molmo 3, un modelo de visión abierto que entiende profundidad"
+      },
+      {
+        "type": "p",
+        "text": "El 3 de diciembre de 2026 el Allen Institute for AI (Ai2) publicó Molmo 3, una familia de modelos de visión y lenguaje con pesos abiertos de 4.000 y 8.000 millones de parámetros. Añade localización en 3D, estimación de profundidad y de orientación de superficies y segmentación, y mantiene las capacidades de imagen y vídeo de Molmo 2. Ai2 asegura que supera a modelos cerrados en varias pruebas de razonamiento espacial, pero todas las cifras son suyas y ajustó ella misma las instrucciones de los modelos con los que se compara. Hay versiones contradictorias sobre si los datos y el código de entrenamiento ya están publicados o llegarán más adelante."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: Lo que me interesa no es el ranking, sino el tamaño: un modelo de 4.000 u 8.000 millones de parámetros cabe en una GPU normal de un servidor propio. Eso abre casos de visión industrial o de inspección en los que la empresa no quiere sacar imágenes de su planta hacia una API. Ahora bien, los resultados están medidos por quien lo publica y sin réplica independiente, así que no los daría por buenos. Antes de proponerlo para algo real lo probaría con imágenes del propio cliente y miraría dónde falla, porque en detección un falso negativo puede costar mucho más que un falso positivo. Tampoco tengo claro aún bajo qué licencia sale, y eso hay que revisarlo antes de meterlo en un producto."
+      },
+      {
+        "type": "h2",
+        "text": "Lo que me llevo"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "El tope de gasto de los modelos tiene que estar desde el primer día, con registro de cada cambio, lo dé la nube o una capa propia.",
+          "Un enrutado automático entre modelos no se activa sin medir antes con pruebas propias qué tareas resuelve mal.",
+          "Replicar a Iceberg sin ETL ahorra mantenimiento, pero las columnas sensibles hay que excluirlas a mano y comprobarlo.",
+          "Los modelos de visión de 4.000 a 8.000 millones de parámetros ya permiten casos en local con imágenes que no deben salir de la empresa.",
+          "Las cifras que publica cada empresa sobre su modelo no valen hasta probarlo con datos del cliente y revisar la licencia."
+        ]
+      },
+      {
+        "type": "links",
+        "title": "Fuentes",
+        "items": [
+          {
+            "label": "About Amazon: noticias de AWS re:Invent 2026",
+            "href": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"
+          },
+          {
+            "label": "Classmethod: Aurora PostgreSQL replica a S3 Tables (vista previa)",
+            "href": "https://dev.classmethod.jp/en/articles/20261203-amazon-aurora-postgresql-s3-tables-preview/"
+          },
+          {
+            "label": "Let's Data Science: Ai2 publica Molmo 3",
+            "href": "https://letsdatascience.com/news/ai2-releases-molmo-3-an-open-3d-grounding-vision-language-mo-16329f5f"
+          }
+        ]
+      }
+    ]
   }
 ]
