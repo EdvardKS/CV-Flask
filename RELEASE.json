@@ -1,7 +1,7 @@
 {
   "project": "edvardks",
-  "source_sha": "50486926af62ad82608013788018a54574995dcc",
-  "built_at": "2026-11-30T07:05:23Z",
+  "source_sha": "3c87d00fb057a426198f10ec895897405d5702e4",
+  "built_at": "2026-12-07T07:02:49Z",
   "main_service": "web",
   "upstream_port": 3000
 }
