@@ -1369,5 +1369,103 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "dma-nube-duckdb-scales-arneses-agentes",
+    "title": "Bruselas marca a AWS y Azure, DuckDB se reparte en nodos y Anthropic quita andamios",
+    "description": "La UE designa a AWS y Azure guardianes de acceso, DuckDB Scales reparte consultas entre nodos y Anthropic pide quitar estructura a los arneses de agentes.",
+    "date": "2026-12-14",
+    "topic": "Cloud",
+    "readingMinutes": 5,
+    "tags": [
+      "Ley de Mercados Digitales",
+      "AWS",
+      "Azure",
+      "DuckDB",
+      "agentes de IA",
+      "LLMOps"
+    ],
+    "cover": {
+      "src": "/blog/dma-nube-duckdb-scales-arneses-agentes.webp",
+      "alt": "Edificio Berlaymont, sede de la Comisión Europea en Bruselas",
+      "credit": {
+        "label": "Gnom, CC BY-SA 4.0, vía Wikimedia Commons",
+        "href": "https://commons.wikimedia.org/wiki/File:Conference_room_in_the_Berlaymont_building_2.JPG"
+      }
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "Esta semana me quedo con tres noticias que tocan tres capas distintas de mi trabajo: el contrato con la nube, el motor de consultas y la forma de montar agentes. Ninguna es un lanzamiento llamativo, pero las tres cambian decisiones que tomo con las pymes con las que trabajo. Como siempre, separo lo que dice la fuente de lo que está comprobado por terceros, que esta semana es poco."
+      },
+      {
+        "type": "h2",
+        "text": "AWS y Azure, guardianes de acceso en la nube europea"
+      },
+      {
+        "type": "p",
+        "text": "El martes 8 de diciembre de 2026, la Comisión Europea designó a Amazon, por AWS, y a Microsoft, por Azure, como los primeros guardianes de acceso de servicios de nube bajo la Ley de Mercados Digitales, aunque no cumplen los umbrales cuantitativos de la norma. Google Cloud se queda fuera. Según Agence Europe, tienen seis meses para cumplir, es decir, hasta junio de 2027 aproximadamente. Entre las obligaciones están no usar los datos de sus clientes para competir contra ellos y no poner obstáculos desproporcionados para rescindir contratos. Amazon recurrirá ante los tribunales europeos, y Microsoft cree que la decisión distorsiona la competencia y critica que se deje fuera a Google."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: Siempre diseño pensando en poder cambiar de nube, y hasta ahora el freno era más contractual y económico que técnico. Si de verdad se limitan las trabas para salir, irse de un proveedor dejará de ser una amenaza teórica y será una opción con cifras. No me hago ilusiones con los plazos: habrá recurso, y la interoperabilidad depende de otra investigación que aún no ha terminado. Hasta entonces sigo haciendo lo mismo: formatos abiertos, infraestructura descrita en código y copias fuera del proveedor principal. Eso funciona diga lo que diga la sentencia."
+      },
+      {
+        "type": "h2",
+        "text": "DuckDB reparte una consulta entre cientos de nodos"
+      },
+      {
+        "type": "p",
+        "text": "El 13 de diciembre de 2026, InfoQ contó que DuckLabs ha presentado DuckDB Scales, una extensión para ejecutar una sola consulta analítica en muchos nodos sin salir del dialecto SQL de DuckDB. Los datos se quedan en almacenamiento de objetos en formato DuckLake o Iceberg, y los trabajadores se pasan los resultados intermedios como ficheros en ese almacenamiento compartido. Además, la consulta arranca a la vez en un solo proceso, y se queda la ejecución que termine antes. De momento solo está en vista previa dentro de Amazon Athena, y la versión de código abierto se promete para el primer semestre de 2027. Las cifras de rendimiento, como 11,1 segundos para una agregación sobre 100 TB con 256 trabajadores, son de DuckLabs y nadie las ha verificado de forma independiente."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: Para la mayoría de las pymes con las que trabajo, DuckDB en una sola máquina ya va sobrado, y precisamente por eso me interesa esto. Lo valioso es no cambiar de herramienta el día que los datos crezcan. El truco de lanzar la consulta en local y en distribuido a la vez me parece sensato, porque las consultas pequeñas no pagan el arranque del clúster. Me frena que la primera puerta sea un servicio de un único proveedor. Hasta que salga el código abierto y pueda medirlo en mis servidores con mis datos, para mí es una promesa y no un componente de arquitectura."
+      },
+      {
+        "type": "h2",
+        "text": "Anthropic pide quitar estructura a los arneses de agentes"
+      },
+      {
+        "type": "p",
+        "text": "El 8 de diciembre de 2026, Anthropic publicó en su blog una guía de Lance Martin. Su tesis es que parte de la estructura que se añadía a los agentes para modelos anteriores ahora sobra o estorba: verificaciones repetidas, revisores de cada llamada a herramienta, delegación obligatoria en subagentes, avisos en mayúsculas y presupuestos de tokens demasiado justos. En su banco de pruebas de soporte, un revisor por cada llamada sube el coste por ticket un 89 % sin mejorar la precisión, y un presupuesto de 6.000 tokens deja resueltos solo el 41 % de los últimos tickets del turno. También dice que ha recortado más del 80 % del prompt de sistema de Claude Code para sus modelos recientes sin pérdida medible. La propia empresa avisa de que es un banco de juguete con fallos introducidos a propósito, y ofrece comandos de auditoría para revisar prompts y arneses."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: Lo leo con la cautela de siempre: es el fabricante opinando sobre cómo usar su propio producto, y con datos de un banco de pruebas que él mismo diseñó. Aun así, el método me parece correcto: quitar una pieza, medir la tasa de acierto y el coste, y quedarse con ella solo si aporta. En los grafos de agentes que monto con LangGraph tengo pasos de revisión que puse por miedo y no porque una medición lo pidiera. Lo que no pienso quitar son los límites duros, los permisos y el registro de cada acción, porque eso es seguridad. La guía hace bien en distinguirlos de lo que es simple andamiaje."
+      },
+      {
+        "type": "h2",
+        "text": "Lo que me llevo"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Reviso las cláusulas de salida y los costes de sacar datos en los contratos con AWS y Azure antes de junio de 2027, sin dar por hecho que la DMA lo resolverá.",
+          "Sigo apostando por Iceberg y DuckLake en almacenamiento de objetos: así el motor que lee los datos puede cambiar sin migrarlos.",
+          "DuckDB Scales queda en observación hasta que salga el código abierto; no lo meto en ninguna arquitectura por cifras del propio fabricante.",
+          "Voy a auditar mis agentes paso a paso: cada revisión o regla tiene que justificarse con una mejora medida en acierto o en coste.",
+          "Separo siempre andamiaje de seguridad: los permisos, los límites duros y el registro no se tocan aunque el modelo mejore."
+        ]
+      },
+      {
+        "type": "links",
+        "title": "Fuentes",
+        "items": [
+          {
+            "label": "Agence Europe: la Comisión designa a Amazon y Microsoft como guardianes de acceso de la nube bajo la DMA",
+            "href": "https://agenceurope.eu/en/bulletin/article/13999/10/european-commission-designates-amazon-and-microsoft-as-cloud-gatekeepers-under-dma-google-cloud-spared"
+          },
+          {
+            "label": "InfoQ: DuckLabs lleva DuckDB a muchos nodos con DuckDB Scales",
+            "href": "https://www.infoq.com/news/2026/12/ducklabs-db-scales/"
+          },
+          {
+            "label": "Blog de Claude (Anthropic): Unhobbling agent harnesses",
+            "href": "https://claude.dev/blog/unhobbling-agent-harnesses/"
+          }
+        ]
+      }
+    ]
   }
 ]

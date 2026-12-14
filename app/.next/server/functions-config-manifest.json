@@ -3,8 +3,8 @@
   "functions": {
     "/opengraph-image": {},
     "/api/ai/chat": {},
-    "/api/errores/finalizar": {},
     "/api/errores/iniciar": {},
+    "/api/errores/finalizar": {},
     "/api/news": {},
     "/api/resumen": {}
   }
