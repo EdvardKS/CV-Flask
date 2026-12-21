@@ -1467,5 +1467,103 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "mistral-nano-gemini-helium-vistas-iceberg",
+    "title": "Mistral Nano cabe en una GPU, Gemini Helium alucina más y las vistas salen de Databricks",
+    "description": "Mistral Nano y Flash 5 con pesos abiertos, Gemini Helium más barato pero con más alucinaciones y Databricks abre sus vistas a otros motores por Iceberg REST.",
+    "date": "2026-12-21",
+    "topic": "Deep learning",
+    "readingMinutes": 5,
+    "tags": [
+      "Mistral",
+      "Gemini",
+      "Databricks",
+      "Apache Iceberg",
+      "modelos en local",
+      "LLMOps"
+    ],
+    "cover": {
+      "src": "/blog/red-neuronal-chip.webp",
+      "alt": "Ilustración de una red neuronal con forma de cerebro alrededor de un chip",
+      "credit": {
+        "label": "mikemacmarketing, CC BY 2.0, vía Wikimedia Commons",
+        "href": "https://commons.wikimedia.org/wiki/File:Artificial_Neural_Network_with_Chip.jpg"
+      }
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "Esta semana me quedo con tres noticias que tocan decisiones que tomo casi a diario: qué modelo pongo en local, qué modelo pago por API y dónde dejo la lógica de los datos. Ninguna es épica. Las tres cambian algo concreto en cómo monto un proyecto para una empresa pequeña. Como siempre, separo lo que dice la empresa de lo que ha medido alguien de fuera."
+      },
+      {
+        "type": "h2",
+        "text": "Mistral saca Nano y Flash 5 con pesos abiertos"
+      },
+      {
+        "type": "p",
+        "text": "El 17 de diciembre de 2026 Mistral publicó dos modelos de pesos abiertos, Mistral Nano y Mistral Flash 5, entrenados desde cero en colaboración con Nvidia. Según la propia Mistral, Nano funciona en una sola H100 y está a la altura de Claude Haiku 5.5, aunque no da su número exacto de parámetros. Flash 5 tiene 422.000 millones de parámetros y necesita ocho H100, cuatro H200 o dos B200. Artificial Analysis, que es un evaluador externo, sitúa Flash 5 por encima del modelo Ergo de Amazon en su índice. El artículo no aclara la licencia ni el precio."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: Para mí lo interesante es Nano, no Flash 5. Un modelo que cabe en una sola GPU es algo que una pyme puede tener en su propio servidor, con los datos sin salir de casa y un coste que se puede prever. Flash 5, con ocho H100, queda fuera del alcance de casi cualquier cliente con el que trabajo. Lo de «a la par con Haiku 5.5» lo dice Mistral y no lo doy por bueno hasta pasarlo por mis propios casos de análisis de documentos con un conjunto de prueba etiquetado. Antes de recomendarlo también quiero leer la licencia, porque los pesos abiertos no garantizan que el uso comercial sea libre."
+      },
+      {
+        "type": "h2",
+        "text": "Gemini Helium: el mismo precio, más rápido y con más alucinaciones"
+      },
+      {
+        "type": "p",
+        "text": "El 18 de diciembre de 2026 Google lanzó Gemini Helium en la API de Gemini, AI Studio y Antigravity, con contexto de un millón de tokens. Cuesta 1,50 dólares por millón de tokens de entrada y 7,50 por millón de salida, lo mismo que Gemini 4 Hydrogen, y el precio de escritura en caché sube a partir del 12 de enero de 2027. Las mejoras en los benchmarks y el ahorro del 20 al 30 % en coste son cifras de la propia Google. Lo que mide Artificial Analysis por su cuenta es que Helium iguala a Claude Opus 5.5 en su índice de inteligencia con un coste por tarea mucho menor. En su prueba de alucinaciones, en cambio, Helium sube del 8 % de Hydrogen al 18 % en el modo de razonamiento máximo, y en los modos más bajos llega al 30 % y al 59 %."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: Esta noticia demuestra por qué no me fío de un solo número. El índice de inteligencia sube, pero la tasa de alucinación se duplica, y en un asistente que responde a clientes o extrae datos de facturas ese es el error que cuesta dinero. Si alguien cambia de Hydrogen a Helium porque cuesta lo mismo y puntúa más, sin repetir su batería de pruebas, puede salirle caro. Yo diseño los proyectos para poder cambiar de modelo con una línea de configuración, y aun así no hago ningún cambio sin volver a medir los fallos sobre mis propios casos. Además, el modo «mínimo» que Google ha recuperado es el más barato, pero según estos datos también es el que más se equivoca."
+      },
+      {
+        "type": "h2",
+        "text": "Databricks deja leer sus vistas desde fuera por Iceberg REST"
+      },
+      {
+        "type": "p",
+        "text": "Según las notas de versión de Databricks del 16 de diciembre de 2026, ya está disponible de forma general el acceso externo a las vistas mediante el catálogo REST de Iceberg. Con esto, Apache Spark y otros motores compatibles pueden consultar vistas de Unity Catalog definidas sobre tablas compatibles con Iceberg, en las regiones comerciales. En la misma semana, Databricks también activó por defecto la detección de tokens personales y secretos OAuth comprometidos, que avisa y puede revocarlos. Las dos cosas las cuenta el propio fabricante en su documentación."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: Hasta ahora, en muchos proyectos, las tablas eran abiertas pero la lógica de negocio quedaba encerrada en vistas que solo entendía la plataforma. Si las vistas también se pueden leer desde fuera, puedo dejar las definiciones en un único sitio y consultarlas con otro motor sin copiar datos ni reescribir SQL. Eso encaja con mi forma de trabajar: no casarme con un proveedor y poder cambiar de pieza sin romper lo demás. Aún no lo he probado y me queda por comprobar qué tipos de vista y qué permisos se respetan de verdad al consultar desde un motor externo. Lo de los tokens comprometidos me parece igual de útil: es la clase de control que debería venir activado de serie en cualquier plataforma."
+      },
+      {
+        "type": "h2",
+        "text": "Lo que me llevo"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Voy a probar Mistral Nano en una sola GPU con mis propios documentos etiquetados antes de recomendarlo, y primero leeré la licencia.",
+          "Ningún cambio de modelo entra en producción sin repetir la batería de pruebas: Helium sube su índice de inteligencia, pero también duplica la tasa de alucinación.",
+          "El modo de razonamiento también es un parámetro con coste en errores, no solo en dinero, y conviene medirlo como cualquier otro.",
+          "La lógica de negocio debe vivir en definiciones que pueda leer más de un motor, no encerrada en una sola plataforma.",
+          "La detección de credenciales comprometidas tiene que estar activada desde el primer día, la dé la plataforma o la monte yo."
+        ]
+      },
+      {
+        "type": "links",
+        "title": "Fuentes",
+        "items": [
+          {
+            "label": "TechCrunch: Mistral takes aim at China's open AI dominance with two new models",
+            "href": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+          },
+          {
+            "label": "The Decoder: Google launches Gemini Helium, a fast new AI model for everyday work and AI agents",
+            "href": "https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents/"
+          },
+          {
+            "label": "Databricks: notas de versión de diciembre de 2026",
+            "href": "https://docs.databricks.com/aws/en/release-notes/product/2026/december"
+          }
+        ]
+      }
+    ]
   }
 ]
