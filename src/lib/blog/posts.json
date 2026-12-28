@@ -1565,5 +1565,103 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "flink-2-4-claude-5-6-postgres-carga-paralela",
+    "title": "Flink 2.4 trae DataFrames en Python, Claude 5.6 rompe el JSON y Postgres carga en paralelo",
+    "description": "Flink 2.4 con DataFrames en Python y estado consultable en SQL, Claude 5.6 con cambios que rompen integraciones y una extensión que carga Postgres en paralelo.",
+    "date": "2026-12-28",
+    "topic": "Big data",
+    "readingMinutes": 5,
+    "tags": [
+      "Apache Flink",
+      "PostgreSQL",
+      "Claude",
+      "LLMOps",
+      "ingesta de datos",
+      "streaming"
+    ],
+    "cover": {
+      "src": "/blog/marenostrum-supercomputador.webp",
+      "alt": "Supercomputador MareNostrum 4 en el Barcelona Supercomputing Center",
+      "credit": {
+        "label": "Martidaniel, CC BY-SA 4.0, vía Wikimedia Commons",
+        "href": "https://commons.wikimedia.org/wiki/File:2017_BSC_Superordenador_MareNostrum-4_Barcelona-Supercomputing-Center.jpg"
+      }
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "Ha sido una semana de vacaciones, pero tres cosas me tocan de lleno en el trabajo de todos los días. Una versión de Flink que acerca el streaming a quien vive en Python, un cambio de modelo que puede romper integraciones en producción sin que nadie lo note y una extensión joven que promete cargar PostgreSQL mucho más rápido. Las tres tienen letra pequeña, y es justo la letra pequeña lo que me interesa."
+      },
+      {
+        "type": "h2",
+        "text": "Flink 2.4 se abre a Python y deja leer el estado con SQL"
+      },
+      {
+        "type": "p",
+        "text": "El comité de Apache Flink publicó el 22 de diciembre la versión 2.4.0. Trae un módulo nuevo, pyflink.dataframe, para escribir filtros, uniones, agregaciones y funciones propias desde Python con datos en pandas o Arrow, tanto en lotes como en streaming. Añade un catálogo de estado de solo lectura que muestra puntos de control y savepoints como tablas SQL, además de nuevas uniones LATERAL SNAPSHOT y la pista EARLY_FIRE. Hay cambios que rompen cosas: las conversiones de BYTES a STRING fallan ahora con UTF-8 no válido en vez de sustituir caracteres, y desaparecen varias claves de configuración antiguas. El propio anuncio reconoce un fallo grave: con los puntos de control no alineados se pueden perder particiones de la fuente al recuperar, y el arreglo no llega hasta la 2.4.1."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: Poder consultar el estado de un trabajo con SQL me parece lo más útil de la versión. Hasta ahora, depurar un estado corrupto o inesperado era casi arqueología. La API de DataFrames en Python baja la barrera para equipos pequeños que no quieren mantener Java. Aun así, yo no actualizaría nada en producción hasta la 2.4.1 si uso puntos de control no alineados, porque perder datos sin aviso es lo peor que le puede pasar a una tubería. Y el cambio en las conversiones de UTF-8 va a sacar a la luz datos sucios que llevaban años escondidos, lo que en el fondo es bueno, aunque conviene probarlo antes en una copia."
+      },
+      {
+        "type": "h2",
+        "text": "Claude 5.6 llega con cambios que rompen integraciones"
+      },
+      {
+        "type": "p",
+        "text": "Anthropic publicó el 21 de diciembre Claude Opus 5.6 y Claude Sonnet 5.6, al mismo precio por token que la generación 5.5 y disponibles también en AWS, Google Cloud y Microsoft Foundry. Según la propia empresa, Opus 5.6 aguanta horas de trabajo autónomo en tareas como auditar un código grande, y lee mejor gráficos y diagramas. Son afirmaciones de Anthropic sobre su propio producto que todavía no he visto contrastadas por terceros. Su registro de cambios recoge además cambios que rompen la API: las salidas estructuradas ya no garantizan que la respuesta cumpla el esquema, los resúmenes del razonamiento ya no se emiten en streaming y en Sonnet 5.6 el razonamiento va siempre activado. En las cuentas de empresa los modelos vienen desactivados, pero el 5 de enero el acceso y los valores por defecto se actualizan según la configuración actual, salvo que un administrador lo evite antes."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: Lo que me importa no es la mejora prometida, es que las salidas estructuradas dejen de garantizar el esquema. Mucha gente ha montado extracción de datos de facturas o formularios confiando en esa garantía, y ahora un JSON mal formado puede colarse en la base de datos. Yo valido siempre la salida del modelo con un esquema propio antes de escribir nada, precisamente porque no me fío de que el proveedor mantenga sus promesas entre versiones. También fijo el identificador exacto del modelo en cada integración y no dejo que cambie solo. Si tienes cuentas de empresa, revisa la configuración antes del 5 de enero."
+      },
+      {
+        "type": "h2",
+        "text": "Una extensión reparte la carga masiva de PostgreSQL entre núcleos"
+      },
+      {
+        "type": "p",
+        "text": "El 23 de diciembre se anunció en la web de noticias de PostgreSQL pg_parallel_bulkload, una extensión de código abierto compatible con pg_bulkload que reparte entre varios procesos la lectura, la conversión de filas, la escritura de páginas y la construcción de índices B-tree. Hay versión para PostgreSQL 18 y para la 19. Las cifras salen del propio proyecto: casi 9,6 millones de filas en una tabla con seis índices bajan de unos 41 segundos con un núcleo a unos 4 con dieciséis, en una máquina concreta y con entrada ya comprimida. El mismo proyecto avisa de que la recuperación automática tras una carga interrumpida aún está en desarrollo, de que algunos modos siguen siendo en serie y de que el repositorio se creó el 18 de diciembre."
+      },
+      {
+        "type": "p",
+        "text": "Mi opinión: Para una pyme que carga volcados grandes en Postgres cada noche, esto puede cambiar el horario de una tarea entera. Pero las cifras son del autor, en su máquina y sin contar el tiempo de compresión, así que no me las creo hasta medirlas con mis datos y mis índices. Lo que más me frena es que no haya recuperación automática tras una carga cortada: en producción eso significa tener un plan para limpiar a mano. Lo probaría primero en una réplica, con copia hecha, y comparándolo con el COPY de siempre más la construcción de índices al final. Un proyecto de diez días necesita tiempo antes de entrar en algo crítico."
+      },
+      {
+        "type": "h2",
+        "text": "Lo que me llevo"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Valido la salida de cualquier modelo con mi propio esquema antes de guardarla, sin fiarme de las garantías del proveedor.",
+          "Fijo el identificador exacto del modelo en cada integración y reviso los registros de cambios antes de subir de versión.",
+          "No actualizo a Flink 2.4.0 en producción con puntos de control no alineados hasta que salga la 2.4.1.",
+          "Las mejoras de rendimiento que anuncia el autor las mido en una réplica, con mis datos y con copia hecha.",
+          "Un cambio que hace fallar los datos sucios en vez de esconderlos es una buena ocasión para limpiar el origen."
+        ]
+      },
+      {
+        "type": "links",
+        "title": "Fuentes",
+        "items": [
+          {
+            "label": "Apache Flink: anuncio de la versión 2.4.0",
+            "href": "https://flink.apache.org/2026/12/22/apache-flink-2.4.0-release-announcement/"
+          },
+          {
+            "label": "Claude: registro de cambios de Opus 5.6 y Sonnet 5.6",
+            "href": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
+          },
+          {
+            "label": "App Developer Magazine: PostgreSQL Parallel Bulk Loader",
+            "href": "https://appdevelopermagazine.com/postgresql-parallel-bulk-loader/"
+          }
+        ]
+      }
+    ]
   }
 ]
